@@ -56,6 +56,13 @@ jobs:
               ${{ env.ARTIFACTS_PATH }}/*.junit
           retention-days: 7
 
+  checks:
+    needs: run-tests
+    runs-on: macos-15
+    steps:
+      - name: Echo output
+        run: echo "All checks passed!"
+
   release:
     needs: run-tests
     runs-on: macos-15
